@@ -1,0 +1,55 @@
+<div class="country-select-wrapper">
+  <label class="label-country" for="country">Select Country</label>
+  <input
+    class="input-country"
+    type="text"
+    autocomplete="off"
+    aria-autocomplete="list"
+    name="country-select"
+    id="country-select"
+    placeholder="Search countries..."
+    role="combobox"
+    [attr.aria-expanded]="hasFilteredCountries()"
+    [attr.aria-controls]="'country-list'"
+    [attr.aria-activedescendant]="activeOptionId()"
+    [value]="selectedLabel()"
+    (input)="onInput($event)"
+    (keydown)="onKeyDown($event)"
+    (focus)="open()"
+    (blur)="onBlur()"
+  />
+
+  @if (isOpen()) {
+    <div class="country-list-wrapper">
+      <ul
+        #countryListRef
+        class="country-list"
+        role="listbox"
+        aria-label="Country suggestions"
+        (mousedown)="$event.preventDefault()"
+      >
+        @for (
+          country of filteredCountries();
+          track country.key;
+          let i = $index
+        ) {
+          <li
+            [id]="'country-option' + i"
+            role="option"
+            [attr.aria-selected]="i === activeIndex()"
+            tabindex="-1"
+            class="country-list-item"
+            [class.country-list-item-active]="i === activeIndex()"
+            (click)="onSelect(country)"
+          >
+            {{ country.value }}
+          </li>
+        }
+
+        @if (!hasFilteredCountries()) {
+          <li>No countries found</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

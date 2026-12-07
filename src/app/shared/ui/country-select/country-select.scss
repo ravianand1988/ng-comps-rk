@@ -1,0 +1,54 @@
+.label-country {
+  display: block;
+}
+
+.input-country {
+  min-width: 350px;
+  padding: 0 0.5rem;
+  height: 40px;
+  border-radius: 0.5rem;
+}
+
+.country-select-wrapper {
+  position: relative;
+}
+
+.country-list-wrapper {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 350px;
+  width: auto;
+  max-height: 400px;
+  overflow-y: auto;
+  border: solid 2px lightgray;
+  border-top: none;
+  border-radius: 0.5rem;
+  transform: translateY(0);
+  z-index: 10;
+}
+
+.country-select-wrapper:focus-within .country-list-wrapper {
+  display: block;
+}
+
+.country-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.country-list-item {
+  padding: 0.5rem;
+}
+
+.country-list-item:hover {
+  cursor: pointer;
+  background-color: lightblue;
+}
+
+.country-list-item-active {
+  background-color: lightblue;
+}
+
+

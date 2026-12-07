@@ -1,10 +1,15 @@
 <div class="main">
   <header class="top-nav">
-    <h1>Angular components</h1>
+    <h2>Angular components</h2>
+    <span> &nbsp;(With version 21 using Signals, computed(), effect()...)</span>
   </header>
   <nav class="side-bar" aria-label="Components">
     @for (item of navItems; track item.path) {
-      <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
         {{ item.title }}
       </a>
     }

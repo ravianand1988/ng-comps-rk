@@ -1,0 +1,31 @@
+<label for="patternInput">pattern:</label>
+<input
+  id="patternInput"
+  type="text"
+  [value]="patternSignal()"
+  (input)="onPatternChange($event)"
+/>
+
+<!-- <h3>Count complete word matches(static): {{ countResult() }}</h3> -->
+<div class="search-count-result">
+  <p>Count complete word matches with signals() and computed():</p>
+  <h3>
+    {{ countResultComputed() }}
+  </h3>
+</div>
+<div>
+  Requirements:
+  <ul>
+    @for (requirement of requirements; track $index) {
+      <li>{{ requirement }}</li>
+    }
+  </ul>
+</div>
+
+<label for="sourceInput">Source string:</label>
+<input
+  id="sourceInput"
+  type="text"
+  [value]="sourceSignal()"
+  (blur)="setSourceSignal($event)"
+/>

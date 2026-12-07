@@ -36,6 +36,24 @@ export const componentRoutes = [
     loadComponent: () =>
       import('./examples/index').then((m) => m.DialogExample),
   },
+  {
+    path: 'country-selects',
+    title: 'Country Selects',
+    loadComponent: () =>
+      import('./examples/index').then((m) => m.CountrySelectExamples),
+  },
+  {
+    path: 'count-word-matches',
+    title: 'Count complete word matches',
+    loadComponent: () =>
+      import('./examples/index').then((m) => m.Micro1CountCompleteWordMatches),
+  },
+  {
+    path: 'message-recorder',
+    title: 'Message Recorder',
+    loadComponent: () =>
+      import('./examples/index').then((m) => m.Micro1MessageRecorder),
+  },
 ] satisfies (Route & { path: string; title: string })[];
 
 export const routes: Routes = [
